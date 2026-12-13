@@ -1,4 +1,14 @@
 # <u>E-Health Care Management API</u>
+
+> **Historical tutorial — do not follow it for setup.**
+> This is the original step-by-step walkthrough from 2022, kept for reference.
+> The code has since changed in ways this document no longer reflects:
+> `drop-and-create` schema generation was replaced by Flyway migrations,
+> datasource credentials are environment-driven, JWT authentication was added,
+> and the UI reads its API URLs from `REACT_APP_*` variables.
+> For current instructions see [../README.md](../README.md) and
+> [../SECURITY.md](../SECURITY.md).
+
 Build E-Health Care Management API with Quarkus and PostgreSQL on Kubernets.
 ## Technologies
 - Java

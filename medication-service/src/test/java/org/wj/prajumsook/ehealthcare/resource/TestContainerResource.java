@@ -3,7 +3,7 @@ package org.wj.prajumsook.ehealthcare.resource;
 import io.quarkus.test.common.QuarkusTestResourceLifecycleManager;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
 public class TestContainerResource implements QuarkusTestResourceLifecycleManager {
@@ -16,7 +16,11 @@ public class TestContainerResource implements QuarkusTestResourceLifecycleManage
   @Override
   public Map<String, String> start() {
     db.start();
-    return Collections.singletonMap("quarkus.datasource.jdbc.url", db.getJdbcUrl());
+    Map<String, String> config = new HashMap<>();
+    config.put("quarkus.datasource.jdbc.url", db.getJdbcUrl());
+    config.put("quarkus.datasource.username", db.getUsername());
+    config.put("quarkus.datasource.password", db.getPassword());
+    return config;
   }
 
   @Override

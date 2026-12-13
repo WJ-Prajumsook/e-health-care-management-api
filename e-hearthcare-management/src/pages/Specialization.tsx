@@ -3,14 +3,12 @@ import { Header } from '../components/Header';
 import { GridComponent, ColumnsDirective, ColumnDirective, Page, Selection,
   Inject, Edit, Toolbar, Sort, Filter, CommandColumn, SearchSettingsModel
 } from '@syncfusion/ej2-react-grids';
-import { DataManager, WebApiAdaptor } from '@syncfusion/ej2-data';
+import { DataManager } from '@syncfusion/ej2-data';
 import { selectionsettings, toolbarOptions, editing, commands } from '../utils/DataBindingUtil';
+import { API, apiDataManager } from '../api/client';
 
 export const Specialization = () => {
-  const dataManager: DataManager = new DataManager({
-    adaptor: new WebApiAdaptor(),
-    url: "http://192.168.64.2:31799/ehealthcare/v1/specs",
-  });
+  const dataManager: DataManager = apiDataManager(API.specializations);
 
   const searchOptions: SearchSettingsModel = {
     fields: ['doctorId']

@@ -42,6 +42,9 @@ public class PatientService {
 
   public Patient update(Patient patient) {
     PatientEntity entity = PatientEntity.findById(patient.getId());
+    if (entity == null) {
+      throw new WebApplicationException("Patient id " + patient.getId() + " not found", 404);
+    }
     entity.setFirstName(patient.getFirstName());
     entity.setLastName(patient.getLastName());
     entity.setDateOfBirth(patient.getDateOfBirth());

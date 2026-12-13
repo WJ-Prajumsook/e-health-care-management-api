@@ -1,0 +1,27 @@
+# Local development database.
+#   docker compose up -d
+# The five services create and own their own schemas (see Flyway migrations),
+# so a single database instance is enough for local work. Production keeps the
+# same schema separation but should give each service its own database and
+# credentials.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: ehealthcare-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ehealthcare}
+      POSTGRES_USER: ${DB_USER:-quarkus_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ehealthcare_dev}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - ehealthcare-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-quarkus_user} -d ${DB_NAME:-ehealthcare}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ehealthcare-pgdata:
