@@ -3,8 +3,10 @@ package org.wj.prajumsook.ehealthcare.resource;
 import org.jboss.resteasy.reactive.RestPath;
 import org.wj.prajumsook.ehealthcare.entity.MedicalHistory;
 import org.wj.prajumsook.ehealthcare.model.MedicalHistoryResponse;
+import org.wj.prajumsook.ehealthcare.security.AccessGuard;
 import org.wj.prajumsook.ehealthcare.service.MedicalHistoryService;
 
+import javax.annotation.security.RolesAllowed;
 import javax.inject.Inject;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.DELETE;
@@ -19,10 +21,14 @@ import java.util.List;
 @Path("/v1/medicshistory")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
+@RolesAllowed({"admin", "doctor"})
 public class MedicalHistoryResource {
 
   @Inject
   MedicalHistoryService service;
+
+  @Inject
+  AccessGuard accessGuard;
 
   @GET
   public MedicalHistoryResponse findAll() {
@@ -34,13 +40,18 @@ public class MedicalHistoryResource {
 
   @GET
   @Path("/{id}")
+  @RolesAllowed({"admin", "doctor", "patient"})
   public MedicalHistory findById(@RestPath Long id) {
-    return service.findById(id);
+    MedicalHistory medicalHistory = service.findById(id);
+    accessGuard.requireStaffOrSelf(medicalHistory.getPatientId());
+    return medicalHistory;
   }
 
   @GET
   @Path("/patient/{id}")
+  @RolesAllowed({"admin", "doctor", "patient"})
   public List<MedicalHistory> findByPatientId(@RestPath Long id) {
+    accessGuard.requireStaffOrSelf(id);
     return service.findByPatientId(id);
   }
 

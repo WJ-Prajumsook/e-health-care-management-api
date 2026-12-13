@@ -3,15 +3,12 @@ import { Header } from '../components/Header';
 import { GridComponent, ColumnsDirective, ColumnDirective, Page, Selection,
   Inject, Edit, Toolbar, Sort, Filter, CommandColumn
 } from '@syncfusion/ej2-react-grids';
-import { DataManager, WebApiAdaptor } from '@syncfusion/ej2-data';
+import { DataManager } from '@syncfusion/ej2-data';
 import { selectionsettings, toolbarOptions, editing, commands } from '../utils/DataBindingUtil';
+import { API, apiDataManager } from '../api/client';
 
 export const AppointmentsTableView = () => {
-  const dataManager: DataManager = new DataManager({
-    adaptor: new WebApiAdaptor(),
-    url: "http://192.168.64.2:31747/ehealthcare/v1/appointments",
-    //url: "http://localhost:8080/ehealthcare/v1/appointments",
-  });
+  const dataManager: DataManager = apiDataManager(API.appointments);
 
   return(
     <div className="m-2 md:m-10 mt-24 p-2 md:p-10 bg-white rounded-3xl">

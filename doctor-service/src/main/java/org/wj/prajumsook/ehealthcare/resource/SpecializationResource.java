@@ -5,6 +5,7 @@ import org.wj.prajumsook.ehealthcare.entity.Specialization;
 import org.wj.prajumsook.ehealthcare.model.SpecializationResponse;
 import org.wj.prajumsook.ehealthcare.service.SpecializationService;
 
+import javax.annotation.security.RolesAllowed;
 import javax.inject.Inject;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.DELETE;
@@ -19,6 +20,7 @@ import java.util.List;
 @Path("/v1/specs")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
+@RolesAllowed({"admin", "doctor"})
 public class SpecializationResource {
 
   @Inject
@@ -45,17 +47,20 @@ public class SpecializationResource {
   }
 
   @POST
+  @RolesAllowed({"admin"})
   public Specialization create(Specialization spec) {
     return service.create(spec);
   }
 
   @PUT
+  @RolesAllowed({"admin"})
   public Specialization update(Specialization spec) {
     return service.update(spec);
   }
 
   @DELETE
   @Path("/{id}")
+  @RolesAllowed({"admin"})
   public Specialization delete(@RestPath Long id) {
     return service.delete(id);
   }

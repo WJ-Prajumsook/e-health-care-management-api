@@ -1,5 +1,7 @@
 package org.wj.prajumsook.ehealthcare.resource;
 
+import org.wj.prajumsook.ehealthcare.AuthenticatedTest;
+
 import io.quarkus.test.common.QuarkusTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
@@ -12,7 +14,7 @@ import static org.hamcrest.Matchers.containsString;
 
 @QuarkusTest
 @QuarkusTestResource(TestContainerResource.class)
-public class SpecializationResourceTest {
+public class SpecializationResourceTest extends AuthenticatedTest {
 
   private Long id;
 

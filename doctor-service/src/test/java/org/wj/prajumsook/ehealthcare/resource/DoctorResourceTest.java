@@ -1,5 +1,7 @@
 package org.wj.prajumsook.ehealthcare.resource;
 
+import org.wj.prajumsook.ehealthcare.AuthenticatedTest;
+
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,7 +16,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @QuarkusTest
-public class DoctorResourceTest {
+public class DoctorResourceTest extends AuthenticatedTest {
     private Long id;
 
     @BeforeEach

@@ -3,15 +3,12 @@ import { Header } from '../components/Header';
 import { GridComponent, ColumnsDirective, ColumnDirective, Page, Selection,
   Inject, Edit, Toolbar, Sort, Filter, CommandColumn
 } from '@syncfusion/ej2-react-grids';
-import { DataManager, WebApiAdaptor } from '@syncfusion/ej2-data';
+import { DataManager } from '@syncfusion/ej2-data';
 import { selectionsettings, toolbarOptions, editing, commands } from '../utils/DataBindingUtil';
+import { API, apiDataManager } from '../api/client';
 
 export const Laboratory = () => {
-  const dataManager: DataManager = new DataManager({
-    adaptor: new WebApiAdaptor(),
-    url: "http://192.168.64.2:31894/ehealthcare/v1/labs",
-    //url: "http://localhost:8080/ehealthcare/v1/labs",
-  });
+  const dataManager: DataManager = apiDataManager(API.laboratories);
 
   return(
     <div className="m-2 md:m-10 mt-24 p-2 md:p-10 bg-white rounded-3xl">

@@ -3,14 +3,12 @@ import { Header } from '../components/Header';
 import { GridComponent, ColumnsDirective, ColumnDirective, Page, Selection,
   Inject, Edit, Toolbar, Sort, Filter, CommandColumn, ToolbarItems, SearchSettingsModel
 } from '@syncfusion/ej2-react-grids';
-import { DataManager, WebApiAdaptor, WebMethodAdaptor } from '@syncfusion/ej2-data';
+import { DataManager } from '@syncfusion/ej2-data';
 import { selectionsettings, editing, commands } from '../utils/DataBindingUtil';
+import { API, apiDataManager } from '../api/client';
 
 export const MedicalHistory = () => {
-  const dataManager: DataManager = new DataManager({
-    adaptor: new WebApiAdaptor(),
-    url: "http://192.168.64.2:30479/ehealthcare/v1/medicshistory",
-  });
+  const dataManager: DataManager = apiDataManager(API.medicalHistories);
 
   const toolbarOptions: ToolbarItems[] = ['Add', 'Search'];
   const searchOptions: SearchSettingsModel = {

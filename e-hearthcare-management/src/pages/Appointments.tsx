@@ -8,9 +8,9 @@ import {
   Agenda, Inject, Resize, DragAndDrop
 } from '@syncfusion/ej2-react-schedule';
 import { DatePickerComponent } from '@syncfusion/ej2-react-calendars';
-import { DataManager, WebApiAdaptor, Query } from '@syncfusion/ej2-data';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
 import { DropDownListComponent } from '@syncfusion/ej2-react-dropdowns';
+import { API, apiFetch } from '../api/client';
 
 const PropertyPane = (props: any) => <div className="mt-5">{props.children}</div>
 
@@ -60,8 +60,11 @@ export const Appointments = () => {
 
   useEffect(() => {
     const fetchAppointments = async () => {
-      const response = await fetch('http://192.168.64.2:31747/ehealthcare/v1/appointments');
-      setDataSource(response);
+      const response = await apiFetch(API.appointments);
+      if (response.ok) {
+        const body = await response.json();
+        setDataSource(body.result ?? body);
+      }
     };
 
     fetchAppointments();
@@ -76,11 +79,6 @@ export const Appointments = () => {
     scheduleObj.dataBind();
   }
 
-  /*const dataManager: DataManager = new DataManager({
-    adaptor: new WebApiAdaptor(),
-    //url: "http://192.168.64.13:31799/api/v1/appointments",
-    url: "http://localhost:8080/api/v1/appointments",
-});*/
 
   const onPopupClose = (args: any) => {
     /*if(args.type === 'Editor' && args.data !== 'undefined') {

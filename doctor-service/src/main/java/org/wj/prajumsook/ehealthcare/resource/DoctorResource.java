@@ -5,6 +5,7 @@ import org.wj.prajumsook.ehealthcare.model.Doctor;
 import org.wj.prajumsook.ehealthcare.model.DoctorResponse;
 import org.wj.prajumsook.ehealthcare.service.DoctorService;
 
+import javax.annotation.security.RolesAllowed;
 import javax.inject.Inject;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.DELETE;
@@ -19,6 +20,7 @@ import java.util.List;
 @Path("/v1/doctors")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
+@RolesAllowed({"admin", "doctor"})
 public class DoctorResource {
 
   @Inject
@@ -39,17 +41,20 @@ public class DoctorResource {
   }
 
   @POST
+  @RolesAllowed({"admin"})
   public Doctor create(Doctor doc) {
     return doctorService.create(doc);
   }
 
   @PUT
+  @RolesAllowed({"admin"})
   public Doctor update(Doctor doc) {
     return doctorService.update(doc);
   }
 
   @DELETE
   @Path("/{id}")
+  @RolesAllowed({"admin"})
   public Doctor delete(@RestPath Long id) {
     return doctorService.delete(id);
   }
